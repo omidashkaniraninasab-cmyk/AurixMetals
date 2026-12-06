@@ -60,3 +60,13 @@ img, video, iframe {
     padding: 0 0.75rem;
   }
 }
+
+.viewAllLink {
+  color: #b8912a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.viewAllLink:hover {
+  text-decoration: underline;
+}

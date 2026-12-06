@@ -1,0 +1,375 @@
+/* app/blog/page.module.css */
+
+.hero {
+  position: relative;
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 100%);
+  overflow: hidden;
+}
+
+.heroImage {
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 50%,
+    rgba(212, 175, 55, 0.15) 0%,
+    transparent 60%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 2rem;
+  text-align: center;
+  color: #fff;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #d4af37;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #f5d77a;
+  margin: 0 0 1rem;
+}
+
+.heroSub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.9;
+  color: #e8e8e8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #1a1a1a;
+  margin-bottom: 0.6rem;
+}
+
+.goldDivider {
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, #d4af37, transparent);
+  margin-bottom: 2rem;
+}
+
+/* ===== مقاله ویژه ===== */
+.featuredSection {
+  margin-bottom: 4rem;
+}
+
+.featuredCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featuredCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+}
+
+.featuredImage {
+  position: relative;
+  min-height: 320px;
+}
+
+.featuredBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  z-index: 2;
+}
+
+.featuredContent {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.categoryBadge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  color: #8a6d1f;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+
+.featuredTitle {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  color: #1a1a1a;
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+.featuredExcerpt {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+
+.postMeta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.88rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.readMore {
+  color: #b8912a;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ===== لیست مقالات ===== */
+.postsSection {
+  margin-bottom: 3rem;
+}
+
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.postCard {
+  display: flex;
+  flex-direction: column;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.postCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.2);
+}
+
+.postImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.postContent {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.postTitle {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin: 0 0 0.6rem;
+  line-height: 1.6;
+}
+
+.postExcerpt {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+/* ===== CTA ===== */
+.ctaSection {
+  margin-top: 2rem;
+}
+
+.ctaCard {
+  background: linear-gradient(135deg, #fdfaf3, #f7efdc);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.ctaCard h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.ctaCard p {
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 1.8rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primaryCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.secondaryCta {
+  border: 2px solid #d4af37;
+  color: #8a6d1f;
+}
+
+.secondaryCta:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 800px) {
+  .featuredCard {
+    grid-template-columns: 1fr;
+  }
+  .featuredImage {
+    min-height: 240px;
+  }
+  .featuredContent {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+  .postMeta {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+}
+
+/* ===== فیلتر دسته‌بندی ===== */
+.categoryFilterSection {
+  margin-bottom: 2.5rem;
+}
+
+.categoryFilter {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.8rem;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+}
+
+.filterItem {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.filterItem:hover {
+  background: #fdfaf3;
+  color: #b8912a;
+}
+
+.filterActive {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a !important;
+}
+
+.searchBarWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.searchLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  color: #555;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.searchLink:hover {
+  border-color: #d4af37;
+  color: #b8912a;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.15);
+}

@@ -1,0 +1,280 @@
+/* app/blog/search/page.module.css */
+
+.searchPage {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fdfaf3 0%, #ffffff 100%);
+  padding: 3rem 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.88rem;
+  margin-bottom: 2rem;
+  color: #b8912a;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a {
+  color: #b8912a;
+  text-decoration: none;
+}
+
+.breadcrumb span:last-child {
+  color: #888;
+}
+
+/* ===== هدر ===== */
+.pageHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pageTitle {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 0.6rem;
+}
+
+.goldDivider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 0 auto 1.2rem;
+}
+
+.pageSubtitle {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* ===== فرم جستجو ===== */
+.searchForm {
+  display: flex;
+  gap: 0.8rem;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0.9rem 1.2rem;
+  border: 2px solid #eadfb5;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #333;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+}
+
+.searchButton {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 999px;
+  padding: 0 2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.searchButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+/* ===== نتایج ===== */
+.resultsSection,
+.popularSection {
+  margin-bottom: 3rem;
+}
+
+.resultsTitle,
+.popularTitle {
+  font-size: 1.15rem;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.resultsGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.resultCard {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.5rem;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resultCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+}
+
+.resultImage {
+  position: relative;
+  min-height: 140px;
+}
+
+.resultContent {
+  padding: 1.2rem 1.5rem 1.2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.categoryBadge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  color: #8a6d1f;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  width: fit-content;
+}
+
+.resultTitle {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin: 0 0 0.5rem;
+  line-height: 1.6;
+}
+
+.resultExcerpt {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 0.6rem;
+}
+
+.resultMeta {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* ===== حالت خالی ===== */
+.emptyState {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fdfaf3;
+  border: 1px dashed #eadfb5;
+  border-radius: 16px;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.emptyText {
+  font-size: 1rem;
+  color: #777;
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.suggestions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.suggestionTag {
+  background: #fff;
+  border: 1px solid #d4af37;
+  color: #8a6d1f;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.suggestionTag:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== بازگشت به بلاگ ===== */
+.backToBlog {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.backLink {
+  color: #b8912a;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 700px) {
+  .resultCard {
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+  }
+  .resultContent {
+    padding: 1rem 1rem 1rem 0;
+  }
+  .resultTitle {
+    font-size: 0.98rem;
+  }
+  .resultExcerpt {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .searchForm {
+    flex-direction: column;
+  }
+  .searchButton {
+    padding: 0.9rem 1.5rem;
+  }
+  .resultCard {
+    grid-template-columns: 1fr;
+  }
+  .resultImage {
+    min-height: 160px;
+  }
+  .resultContent {
+    padding: 1rem 1.2rem;
+  }
+  .container {
+    padding: 0 1rem;
+  }
+}

@@ -2695,3 +2695,355 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== لینک در هیرو ===== */
+.heroLink {
+  color: #f5d77a;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(245, 215, 122, 0.5);
+  transition: border-color 0.2s ease;
+}
+
+.heroLink:hover {
+  border-bottom-color: #f5d77a;
+}
+
+/* ===== دکمه‌های هیرو ===== */
+.heroCtaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primaryCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.secondaryCta {
+  border: 2px solid #d4af37;
+  color: #f5d77a;
+}
+
+.secondaryCta:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== لینک‌های داخلی ===== */
+.inlineLink {
+  color: #b8912a;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== لینک مشاهده همه ===== */
+.viewAllLink {
+  color: #b8912a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+/* ===== باکس هدر بخش خدمات ===== */
+.servicesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #0b1e19, #1a2e28);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 15px rgba(11, 30, 25, 0.2);
+}
+
+.servicesHeader h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+/* ===== لینک مشاهده همه ===== */
+.viewAllLink {
+  color: #c8a051;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.4rem 1rem;
+  border: 1px solid #c8a051;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.viewAllLink:hover {
+  background: #c8a051;
+  color: #0b1e19;
+}
+
+/* ===== لینک در فرآیندها ===== */
+.processRowLink {
+  display: inline-block;
+  color: #b8912a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin-top: 0.8rem;
+}
+
+.processRowLink:hover {
+  text-decoration: underline;
+}
+
+
+
+.gemstoneRow {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.gemstoneRow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+  border-color: #d4af37;
+}
+
+/* ===== بخش بلاگ ===== */
+.blogSection {
+  margin-bottom: 3rem;
+}
+
+.blogGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.blogCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blogCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.2);
+}
+
+.blogImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.blogContent {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blogCategory {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  color: #8a6d1f;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  width: fit-content;
+}
+
+.blogCard h3 {
+  font-size: 1.05rem;
+  color: #1a1a1a;
+  margin: 0 0 0.6rem;
+  line-height: 1.6;
+}
+
+.blogCard p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.blogMeta {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+.blogCtaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.blogCta,
+.blogSearchCta {
+  display: inline-block;
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.blogCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.blogCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.blogSearchCta {
+  border: 2px solid #d4af37;
+  color: #8a6d1f;
+}
+
+.blogSearchCta:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== CTA نهایی ===== */
+.finalCtaSection {
+  margin-bottom: 2rem;
+}
+
+.finalCtaCard {
+  background: linear-gradient(135deg, #fdfaf3, #f7efdc);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.finalCtaCard h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.finalCtaCard p {
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 1.8rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.finalCtaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 600px) {
+  .gemstoneRow {
+    flex-direction: column;
+    text-align: center;
+  }
+  .servicesHeader,
+  .bannerHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ===== استایل لینک‌ها (بدون تداخل با کارت‌ها) ===== */
+a.serviceCard,
+a.metalCard,
+a.mintCard,
+a.gemstoneRow {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== باکس هدر همه بخش‌ها ===== */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #0b1e19, #1a2e28);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 15px rgba(11, 30, 25, 0.2);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+/* ===== لینک مشاهده همه (مشترک) ===== */
+.viewAllLink {
+  color: #c8a051;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.4rem 1rem;
+  border: 1px solid #c8a051;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.viewAllLink:hover {
+  background: #c8a051;
+  color: #0b1e19;
+}

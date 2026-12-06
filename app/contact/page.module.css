@@ -1,71 +1,84 @@
 /* app/contact/page.module.css */
 
 .contactPage {
-  padding: 4rem 0;
-  background-color: #f9fafb;
   min-height: 100vh;
+  background: linear-gradient(180deg, #fdfaf3 0%, #ffffff 100%);
+  padding: 3rem 0;
 }
 
 .contactContainer {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-/* ===== هدر صفحه ===== */
+/* ===== هدر ===== */
 .contactHeader {
   text-align: center;
   margin-bottom: 3rem;
 }
 
-.contactTitle {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #111827;
-  margin-bottom: 0.75rem;
+.breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #b8912a;
+  flex-wrap: wrap;
 }
 
-.contactSubtitle {
-  color: #6b7280;
-  font-size: 1.05rem;
-  margin-top: 0.75rem;
+.breadcrumb a {
+  color: #b8912a;
+  text-decoration: none;
+}
+
+.contactTitle {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 0.6rem;
 }
 
 .goldDivider {
-  width: 60px;
+  width: 80px;
   height: 3px;
-  background-color: #c8a051;
-  margin: 0 auto;
-  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 0 auto 1.2rem;
 }
 
-/* ===== باکس اصلی دو ستونه ===== */
+.contactSubtitle {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ===== دو ستون ===== */
 .contactBox {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  background-color: #ffffff;
-  border-radius: 1.5rem;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  margin-bottom: 2.5rem;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
 }
 
-@media (min-width: 768px) {
-  .contactBox {
-    grid-template-columns: 1fr 1.5fr;
-    padding: 2.5rem;
-  }
+/* ===== اطلاعات تماس ===== */
+.contactInfo {
+  background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  color: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* ===== ستون اطلاعات ===== */
 .contactInfo h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid #f3f4f6;
-  padding-bottom: 0.75rem;
+  color: #f5d77a;
+  font-size: 1.3rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+  padding-bottom: 0.8rem;
 }
 
 .infoItem {
@@ -78,196 +91,286 @@
 .infoIcon {
   font-size: 1.5rem;
   flex-shrink: 0;
-  margin-top: 0.1rem;
+  margin-top: 0.2rem;
 }
 
 .infoItem strong {
   display: block;
-  font-size: 0.9rem;
-  color: #4b5563;
-  margin-bottom: 0.2rem;
+  color: #f5d77a;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
 }
 
 .infoItem p {
-  margin: 0.1rem 0;
-  color: #1f2937;
+  color: #e8e8e8;
   font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-/* بنر تماس فوری */
-.quickContactBox {
-  background-color: #0b1e19;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  text-align: center;
-  margin-top: 1.5rem;
-}
-
-.quickContactBox p {
-  color: #c8a051;
-  font-weight: 700;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
+  line-height: 1.8;
+  margin: 0.2rem 0;
 }
 
 .phoneLink {
-  display: inline-block;
-  background-color: #c8a051;
-  color: #0b1e19;
-  font-weight: 800;
-  font-size: 1.2rem;
-  padding: 0.5rem 1.5rem;
-  border-radius: 0.75rem;
+  color: #f5d77a;
   text-decoration: none;
-  margin: 0.3rem;
-  transition: background-color 0.2s;
+  font-weight: 700;
+  transition: color 0.2s ease;
 }
 
 .phoneLink:hover {
-  background-color: #b8943e;
+  color: #fff;
+  text-decoration: underline;
 }
 
-/* ===== ستون فرم ===== */
+.quickContactBox {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  border-radius: 14px;
+  padding: 1.2rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.quickContactBox p {
+  color: #1a1a1a;
+  font-weight: 800;
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+}
+
+.quickPhoneLink {
+  display: block;
+  background: #1a1a1a;
+  color: #f5d77a;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.quickPhoneLink:last-child {
+  margin-bottom: 0;
+}
+
+.quickPhoneLink:hover {
+  transform: scale(1.03);
+}
+
+/* ===== فرم ===== */
+.contactFormWrapper {
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 12px 40px rgba(212, 175, 55, 0.12);
+}
+
 .contactFormWrapper h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid #f3f4f6;
-  padding-bottom: 0.75rem;
+  color: #1a1a1a;
+  font-size: 1.3rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 2px solid #eadfb5;
+  padding-bottom: 0.8rem;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
 }
 
 .formGroup {
-  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .formGroup label {
-  display: block;
-  font-weight: 600;
-  color: #374151;
-  font-size: 0.9rem;
-  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1a1a1a;
 }
 
 .formGroup input,
 .formGroup textarea {
   width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 0.75rem;
-  font-size: 1rem;
-  background-color: #f9fafb;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e0d5b5;
+  border-radius: 10px;
   font-family: inherit;
+  font-size: 0.98rem;
+  color: #333;
+  background: #fdfaf3;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
 }
 
 .formGroup input:focus,
 .formGroup textarea:focus {
   outline: none;
-  border-color: #c8a051;
-  box-shadow: 0 0 0 3px rgba(200, 160, 81, 0.15);
-  background-color: #ffffff;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
 }
 
 .submitBtn {
-  width: 100%;
-  background-color: #c8a051;
-  color: #0b1e19;
-  font-weight: 800;
-  font-size: 1.1rem;
-  padding: 0.9rem;
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
   border: none;
-  border-radius: 0.75rem;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+  margin-top: 0.5rem;
 }
 
 .submitBtn:hover {
-  background-color: #b8943e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
 }
 
-.submitBtn:active {
-  transform: scale(0.98);
-}
-
-/* ===== بخش نقشه ===== */
-/* ===== بخش نقشه ===== */
+/* ===== نقشه ===== */
 .mapSection {
-  background-color: #ffffff;
-  border-radius: 1.5rem;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  text-align: center;
-  margin-top: 2.5rem;
+  margin-bottom: 3rem;
 }
 
 .mapSection h3 {
   font-size: 1.3rem;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 1.25rem;
+  color: #1a1a1a;
+  margin-bottom: 1.2rem;
+  text-align: center;
 }
 
 .mapContainer {
-  border-radius: 1rem;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-.mapContainer iframe {
-  display: block;
-  width: 100%;
-  height: 400px;
-  border: none;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eadfb5;
 }
 
 .mapAddress {
-  margin-top: 1rem;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  margin-top: 1.2rem;
+}
+
+.mapAddress p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.9;
+  color: #333;
+}
+
+/* ===== خدمات مرتبط ===== */
+.relatedServices {
+  margin-bottom: 3rem;
+}
+
+.relatedServices h3 {
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.serviceLink {
+  display: block;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  padding: 1.2rem;
+  text-align: center;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 700;
   font-size: 1rem;
-  color: #4b5563;
-  font-weight: 500;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
+.serviceLink:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+  border-color: #d4af37;
+}
 
+/* ===== FAQ ===== */
+.faqSection {
+  margin-bottom: 2rem;
+}
 
-/* ===== ریسپانسیو موبایل ===== */
-@media (max-width: 640px) {
-  .mapContainer iframe {
-    height: 250px;
-  }
-  
-  .mapSection {
-    padding: 1.25rem;
-  }
-  
-  .mapAddress {
-    font-size: 0.9rem;
+.faqSection h3 {
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.faqItem {
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+}
+
+.faqItem summary {
+  font-weight: 700;
+  color: #1a1a1a;
+  font-size: 1.02rem;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding-left: 1.8rem;
+}
+
+.faqItem summary::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: #d4af37;
+}
+
+.faqItem p {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  color: #444;
+  line-height: 1.9;
+  font-size: 0.96rem;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 900px) {
+  .contactBox {
+    grid-template-columns: 1fr;
   }
 }
 
-/* ===== ریسپانسیو موبایل ===== */
-@media (max-width: 640px) {
+@media (max-width: 600px) {
+  .contactContainer {
+    padding: 0 1rem;
+  }
+  .contactInfo,
+  .contactFormWrapper {
+    padding: 1.8rem 1.5rem;
+  }
   .contactPage {
     padding: 2rem 0;
-  }
-
-  .contactTitle {
-    font-size: 1.8rem;
-  }
-
-  .contactBox {
-    padding: 1.25rem;
-  }
-
-  .infoItem {
-    gap: 0.75rem;
-  }
-
-  .phoneLink {
-    font-size: 1rem;
-    padding: 0.4rem 1rem;
-    display: inline-block;
-    margin: 0.2rem;
   }
 }

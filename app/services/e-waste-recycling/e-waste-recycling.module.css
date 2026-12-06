@@ -1,0 +1,430 @@
+/* app/services/e-waste-recycling/e-waste-recycling.module.css */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heroImage {
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 2rem;
+  text-align: center;
+  color: #fff;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #d4af37;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.heroTitle {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 800;
+  margin: 0 0 1rem;
+  color: #f5d77a;
+  line-height: 1.5;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.heroSub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.9;
+  color: #e8e8e8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ===== فهرست مطالب ===== */
+.toc {
+  position: sticky;
+  top: 100px;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.tocTitle {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 0.6rem;
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.toc a {
+  color: #444;
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  transition: color 0.2s ease;
+}
+
+.toc a:hover {
+  color: #d4af37;
+}
+
+.tocCta {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a !important;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* ===== محتوا ===== */
+.content {
+  min-width: 0;
+}
+
+.content section {
+  margin-bottom: 3.5rem;
+}
+
+.content h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  color: #1a1a1a;
+  margin-bottom: 0.6rem;
+}
+
+.goldDivider {
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, #d4af37, transparent);
+  margin-bottom: 1.5rem;
+}
+
+.content p {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: #333;
+  margin-bottom: 1.2rem;
+  text-align: justify;
+}
+
+.lead {
+  font-size: 1.15rem !important;
+  color: #1a1a1a !important;
+  background: #fdfaf3;
+  border-right: 4px solid #d4af37;
+  padding: 1.2rem 1.5rem;
+  border-radius: 8px;
+}
+
+.list {
+  padding-right: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.list li {
+  font-size: 1.02rem;
+  line-height: 2;
+  color: #333;
+  margin-bottom: 0.6rem;
+}
+
+.list li strong {
+  color: #1a1a1a;
+}
+
+.inlineLink {
+  color: #b8912a;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== قطعات ===== */
+.partsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.partCard {
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.18);
+}
+
+.partIcon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.partCard h3 {
+  font-size: 1.05rem;
+  color: #1a1a1a;
+  margin-bottom: 0.4rem;
+}
+
+.partCard p {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+/* ===== مراحل ===== */
+.stepCard {
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.stepNumber {
+  display: inline-block;
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+}
+
+.stepCard h3 {
+  font-size: 1.15rem;
+  color: #1a1a1a;
+  margin-bottom: 0.6rem;
+}
+
+.stepCard p {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+}
+
+/* ===== جدول مقایسه ===== */
+.compareTable {
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.compareHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  background: #1a1a1a;
+  color: #f5d77a;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.compareHeader span {
+  padding: 0.9rem 1rem;
+}
+
+.compareRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  border-top: 1px solid #eadfb5;
+  font-size: 0.9rem;
+}
+
+.compareRow span {
+  padding: 0.8rem 1rem;
+  line-height: 1.7;
+}
+
+.compareRow:nth-child(even) {
+  background: #fdfaf3;
+}
+
+/* ===== FAQ ===== */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faqItem {
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+}
+
+.faqItem summary {
+  font-weight: 700;
+  color: #1a1a1a;
+  font-size: 1.02rem;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding-left: 1.8rem;
+}
+
+.faqItem summary::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: #d4af37;
+}
+
+.faqItem p {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  color: #444;
+  line-height: 1.9;
+  font-size: 0.96rem;
+}
+
+/* ===== CTA ===== */
+.ctaCard {
+  background: linear-gradient(135deg, #fdfaf3, #f7efdc);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.ctaCard h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.ctaCard p {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primaryCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.secondaryCta {
+  border: 2px solid #d4af37;
+  color: #8a6d1f;
+}
+
+.secondaryCta:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .toc {
+    position: static;
+    order: -1;
+  }
+  .compareHeader,
+  .compareRow {
+    grid-template-columns: 1fr 1fr 1.4fr;
+    font-size: 0.82rem;
+  }
+  .compareHeader span,
+  .compareRow span {
+    padding: 0.6rem 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .compareTable {
+    overflow-x: auto;
+  }
+  .compareHeader,
+  .compareRow {
+    min-width: 520px;
+  }
+  .container {
+    padding: 2rem 1rem;
+  }
+}

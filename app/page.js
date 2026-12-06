@@ -2,8 +2,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
+import { blogPosts } from './data/blog-posts';
 
 export default function Home() {
+  // ===== ۳ مقاله آخر برای نمایش در صفحه اصلی =====
+  const latestPosts = blogPosts.slice(0, 3);
+
   return (
     <>
       {/* ===== ساختار داده JSON-LD برای سئو ===== */}
@@ -11,23 +15,55 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "AurixMetals",
-            "description": "خدمات تخصصی قالکاری طلا، آنالیز عیار فلزات گرانبها با روش Fire Assay، استحصال و بازیابی طلا، نقره، پلاتین و پالادیوم",
-            "keywords": "قالکاری طلا, Fire Assay, آنالیز فلزات گرانبها, استحصال طلا, بازیابی فلزات گرانبها",
-            "url": "https://aurixmetals.ir",
-            "telephone": "+98-9120336514",
-            "email": "info@aurixmetals.com",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "بزرگراه خلیج فارس، خروجی رباط کریم وهن آباد، علی آباد، خیابان کوثر",
-              "addressLocality": "تهران",
-              "addressCountry": "IR"
+            '@context': 'https://schema.org',
+            '@type': 'LocalBusiness',
+            '@id': 'https://aurixmetals.ir/#organization',
+            name: 'AurixMetals',
+            description:
+              'خدمات تخصصی قالکاری طلا،قالکاری،قالکاری تهران،فرآوری فلزات گرانبها،استحصال فلزات گرانبها، آنالیز عیار فلزات گرانبها با روش Fire Assay، استحصال و بازیابی طلا، نقره، پلاتین و پالادیوم',
+            url: 'https://aurixmetals.ir',
+            telephone: '+98-9120336514',
+            email: 'info@aurixmetals.com',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress:
+                'تهران ، بزرگراه خلیج فارس نرسیده به فرودگاه امام خمینی  خروجی رباط کریم وهن آباد ، علی آباد ، خیابان کوثر ، کارخانه AurixMetals',
+              addressLocality: 'تهران',
+              addressRegion: 'تهران',
+              addressCountry: 'IR',
             },
-            "openingHours": "Sa-Th 08:00-18:00",
-            "priceRange": "$$"
-          })
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: '35.445480',
+              longitude: '51.180335',
+            },
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: [
+                  'Saturday',
+                  'Sunday',
+                  'Monday',
+                  'Tuesday',
+                  'Wednesday',
+                ],
+                opens: '08:00',
+                closes: '18:00',
+              },
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: 'Thursday',
+                opens: '08:00',
+                closes: '14:00',
+              },
+            ],
+            priceRange: '$$',
+            image: [
+              'https://aurixmetals.ir/images/hero-bg.jpg',
+              'https://aurixmetals.ir/images/aurix/process/thermal.jpg',
+              'https://aurixmetals.ir/images/aurix/services/fire-assay.jpg',
+            ],
+          }),
         }}
       />
 
@@ -50,25 +86,47 @@ export default function Home() {
             <span>Aurix</span>Metals
           </h1>
           <p className={styles.heroSub}>
-            خدمات تخصصی <strong>قالکاری طلا</strong> و <strong>آنالیز فلزات گرانبها</strong> با روش <strong>Fire Assay</strong>
+            خدمات تخصصی{' '}
+            <Link href="/qalkari" className={styles.heroLink}>
+              <strong>قالکاری طلا</strong>
+            </Link>{' '}
+            و{' '}
+            <Link href="/services/fire-assay" className={styles.heroLink}>
+              <strong>آنالیز فلزات گرانبها</strong>
+            </Link>{' '}
+            با روش <strong>Fire Assay</strong>
           </p>
+          <div className={styles.heroCtaRow}>
+            <Link href="/contact" className={styles.primaryCta}>
+              درخواست مشاوره رایگان
+            </Link>
+            <Link href="/services" className={styles.secondaryCta}>
+              مشاهده خدمات
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* ===== کانتینر اصلی محتوا ===== */}
       <div className={styles.container}>
-
         {/* --- بخش ۱: واحد فرآوری فلزات گرانبها --- */}
         <section className={styles.processSection}>
           <div className={styles.processHeader}>
-            <h2 className={styles.processTitle}>کارخانه پیشرفته فرآوری فلزات گرانبها</h2>
-            <p className={styles.processSub}>خدمات تخصصی قالکاری با بالاترین استانداردها</p>
+            <h2 className={styles.processTitle}>
+              کارخانه پیشرفته فرآوری فلزات گرانبها
+            </h2>
+            <p className={styles.processSub}>
+              خدمات تخصصی قالکاری با بالاترین استانداردها —{' '}
+              <Link href="/qalkari/what-is-qalkari" className={styles.inlineLink}>
+                قالکاری چیست؟
+              </Link>
+            </p>
             <div className={styles.goldDivider}></div>
           </div>
 
           {/* ===== ۴ ردیف عمودی — فرآیندها ===== */}
           <div className={styles.processRows}>
-            {/* ردیف ۱: حرارتی — عکس چپ */}
+            {/* ردیف ۱: حرارتی */}
             <div className={`${styles.processRow} ${styles.processRowLeft}`}>
               <div className={styles.processRowImage}>
                 <Image
@@ -85,11 +143,16 @@ export default function Home() {
                   <span className={styles.processRowEmoji}>🔥</span>
                 </div>
                 <h3 className={styles.processRowTitle}>فرآیند حرارتی</h3>
-                <p className={styles.processRowDesc}>ذوب و تصفیه با تجهیزات پیشرفته صنعتی</p>
+                <p className={styles.processRowDesc}>
+                  ذوب و تصفیه با تجهیزات پیشرفته صنعتی
+                </p>
+                <Link href="/services/methods" className={styles.processRowLink}>
+                  روش‌های فرآوری ←
+                </Link>
               </div>
             </div>
 
-            {/* ردیف ۲: شیمیایی — عکس راست */}
+            {/* ردیف ۲: شیمیایی */}
             <div className={`${styles.processRow} ${styles.processRowRight}`}>
               <div className={styles.processRowImage}>
                 <Image
@@ -106,11 +169,16 @@ export default function Home() {
                   <span className={styles.processRowEmoji}>🧪</span>
                 </div>
                 <h3 className={styles.processRowTitle}>فرآیند شیمیایی</h3>
-                <p className={styles.processRowDesc}>جداسازی و خالص‌سازی با روش‌های استاندارد</p>
+                <p className={styles.processRowDesc}>
+                  جداسازی و خالص‌سازی با روش‌های استاندارد
+                </p>
+                <Link href="/services/methods" className={styles.processRowLink}>
+                  روش‌های فرآوری ←
+                </Link>
               </div>
             </div>
 
-            {/* ردیف ۳: بازیافت — عکس چپ */}
+            {/* ردیف ۳: بازیافت */}
             <div className={`${styles.processRow} ${styles.processRowLeft}`}>
               <div className={styles.processRowImage}>
                 <Image
@@ -127,11 +195,19 @@ export default function Home() {
                   <span className={styles.processRowEmoji}>♻️</span>
                 </div>
                 <h3 className={styles.processRowTitle}>بازیافت کامل</h3>
-                <p className={styles.processRowDesc}>خاک، لجن، فیلتر، دستمال و براده زرگری</p>
+                <p className={styles.processRowDesc}>
+                  خاک، لجن، فیلتر، دستمال و براده زرگری
+                </p>
+                <Link
+                  href="/services/e-waste-recycling"
+                  className={styles.processRowLink}
+                >
+                  بازیافت الکترونیکی ←
+                </Link>
               </div>
             </div>
 
-            {/* ردیف ۴: ریفاین — عکس راست */}
+            {/* ردیف ۴: ریفاین */}
             <div className={`${styles.processRow} ${styles.processRowRight}`}>
               <div className={styles.processRowImage}>
                 <Image
@@ -148,7 +224,12 @@ export default function Home() {
                   <span className={styles.processRowEmoji}>✨</span>
                 </div>
                 <h3 className={styles.processRowTitle}>ریفاین حرفه‌ای</h3>
-                <p className={styles.processRowDesc}>تحویل دانه یا شمش با خلوص بالا</p>
+                <p className={styles.processRowDesc}>
+                  تحویل دانه یا شمش با خلوص بالا
+                </p>
+                <Link href="/services/gold" className={styles.processRowLink}>
+                  فرآوری طلا ←
+                </Link>
               </div>
             </div>
           </div>
@@ -186,71 +267,46 @@ export default function Home() {
 
         {/* --- خدمات اصلی --- */}
         <section id="services" className={styles.services}>
-          <h2 className={styles.sectionTitle}>چه کاری انجام می‌دهیم؟</h2>
+          <div className={styles.servicesHeader}>
+    <h2 className={styles.sectionTitle}>چه کاری انجام می‌دهیم؟</h2>
+    <Link href="/services" className={styles.viewAllLink}>
+      مشاهده همه خدمات ←
+    </Link>
+  </div>
           <div className={styles.servicesBento}>
-            {/* ذوب و جداسازی */}
-            <div className={styles.serviceCard}>
+            {/* قالکاری */}
+            <Link
+              href="/qalkari"
+              className={styles.serviceCard}
+            >
               <div className={styles.serviceCardImage}>
                 <Image
                   src="/images/aurix/services/melting.jpg"
-                  alt="ذوب و جداسازی فلزات گرانبها"
+                  alt="قالکاری طلا"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className={styles.serviceCardImg}
                 />
                 <div className={styles.serviceCardImageOverlay} />
-                <div className={styles.serviceIconBadge}>🔥</div>
+                <div className={styles.serviceIconBadge}>⚒️</div>
               </div>
               <div className={styles.serviceCardContent}>
-                <h3 className={styles.serviceCardTitle}>ذوب و جداسازی</h3>
-                <p className={styles.serviceCardDesc}>استفاده از کوره‌های پیشرفته برای جداسازی فلزات گرانبها از ناخالصی‌ها</p>
+                <h3 className={styles.serviceCardTitle}>قالکاری طلا</h3>
+                <p className={styles.serviceCardDesc}>
+                  بازیابی طلا از خاک، براده، لجن و ضایعات با راندمان ۹۵-۹۹٪
+                </p>
               </div>
-            </div>
-
-            {/* تصفیه شیمیایی */}
-            <div className={`${styles.serviceCard} ${styles.serviceCardReverse}`}>
-              <div className={styles.serviceCardImage}>
-                <Image
-                  src="/images/aurix/services/acid-refining.jpg"
-                  alt="تصفیه شیمیایی طلا و نقره"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={styles.serviceCardImg}
-                />
-                <div className={styles.serviceCardImageOverlay} />
-                <div className={styles.serviceIconBadge}>⚗️</div>
-              </div>
-              <div className={styles.serviceCardContent}>
-                <h3 className={styles.serviceCardTitle}>تصفیه شیمیایی</h3>
-                <p className={styles.serviceCardDesc}>عملیات اسیدکاری و تیزابکاری برای دستیابی به طلا و نقره با خلوص بالا</p>
-              </div>
-            </div>
-
-            {/* بازیافت ضایعات */}
-            <div className={styles.serviceCard}>
-              <div className={styles.serviceCardImage}>
-                <Image
-                  src="/images/aurix/services/waste-recycling.jpg"
-                  alt="بازیافت ضایعات الکترونیکی"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={styles.serviceCardImg}
-                />
-                <div className={styles.serviceCardImageOverlay} />
-                <div className={styles.serviceIconBadge}>♻️</div>
-              </div>
-              <div className={styles.serviceCardContent}>
-                <h3 className={styles.serviceCardTitle}>بازیافت ضایعات</h3>
-                <p className={styles.serviceCardDesc}>جمع‌آوری و بازیافت طلا از بردهای الکترونیکی، خاک معادن و پسماندها</p>
-              </div>
-            </div>
+            </Link>
 
             {/* Fire Assay */}
-            <div className={`${styles.serviceCard} ${styles.serviceCardReverse}`}>
+            <Link
+              href="/services/fire-assay"
+              className={`${styles.serviceCard} ${styles.serviceCardReverse}`}
+            >
               <div className={styles.serviceCardImage}>
                 <Image
                   src="/images/aurix/services/fire-assay.jpg"
-                  alt="قالکاری طلا با روش Fire Assay"
+                  alt="آنالیز Fire Assay"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className={styles.serviceCardImg}
@@ -259,25 +315,79 @@ export default function Home() {
                 <div className={styles.serviceIconBadge}>🔬</div>
               </div>
               <div className={styles.serviceCardContent}>
-                <h3 className={styles.serviceCardTitle}>قالکاری طلا با روش Fire Assay</h3>
-                <p className={styles.serviceCardDesc}>تعیین عیار طلا، نقره، پلاتین و پالادیوم با دقت بالا</p>
+                <h3 className={styles.serviceCardTitle}>آنالیز Fire Assay</h3>
+                <p className={styles.serviceCardDesc}>
+                  دقیق‌ترین روش عیارسنجی طلا، نقره و فلزات گرانبها
+                </p>
               </div>
-            </div>
+            </Link>
+
+            {/* فرآوری طلا */}
+            <Link href="/services/gold" className={styles.serviceCard}>
+              <div className={styles.serviceCardImage}>
+                <Image
+                  src="/images/aurix/services/gold.jpg"
+                  alt="فرآوری طلا"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={styles.serviceCardImg}
+                />
+                <div className={styles.serviceCardImageOverlay} />
+                <div className={styles.serviceIconBadge}>🥇</div>
+              </div>
+              <div className={styles.serviceCardContent}>
+                <h3 className={styles.serviceCardTitle}>فرآوری طلا</h3>
+                <p className={styles.serviceCardDesc}>
+                  استحصال طلا از خاک، الکترونیکی و جواهرات با خلوص بالا
+                </p>
+              </div>
+            </Link>
+
+            {/* PGMs */}
+            <Link
+              href="/services/platinum-group"
+              className={`${styles.serviceCard} ${styles.serviceCardReverse}`}
+            >
+              <div className={styles.serviceCardImage}>
+                <Image
+                  src="/images/aurix/services/platinum-group.jpg"
+                  alt="فرآوری فلزات گروه پلاتین"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={styles.serviceCardImg}
+                />
+                <div className={styles.serviceCardImageOverlay} />
+                <div className={styles.serviceIconBadge}>💠</div>
+              </div>
+              <div className={styles.serviceCardContent}>
+                <h3 className={styles.serviceCardTitle}>فلزات گروه پلاتین</h3>
+                <p className={styles.serviceCardDesc}>
+                  پلاتین، پالادیوم، رودیوم و ایریدیوم — تخصص ویژه
+                </p>
+              </div>
+            </Link>
           </div>
+         
         </section>
+        
 
         {/* --- روش‌های فرآوری --- */}
         <section className={styles.methodsSection}>
-          <div className={styles.bannerHeader}>
-            <h2>🔬 روش‌های فرآوری</h2>
-          </div>
+         <div className={styles.servicesHeader}>
+  <h2 className={styles.sectionTitle}>🔬 روش‌های فرآوری</h2>
+  <Link href="/services/methods" className={styles.viewAllLink}>
+    مشاهده همه روش‌ها ←
+  </Link>
+</div>
 
           <div className={styles.methodsList}>
-            {/* کارت ۱ */}
-            <div className={styles.mintCard}>
+            <Link href="/services/methods" className={styles.mintCard}>
               <div className={styles.mintCardContent}>
                 <h4>روش‌های فیزیکی پیشرفته 🔬</h4>
-                <p>استفاده از تکنولوژی‌های نوین جداسازی مکانیکی و فیزیکی برای پیش‌فرآوری و غنی‌سازی اولیه.</p>
+                <p>
+                  استفاده از تکنولوژی‌های نوین جداسازی مکانیکی و فیزیکی برای
+                  پیش‌فرآوری و غنی‌سازی اولیه.
+                </p>
               </div>
               <div className={styles.mintCardImage}>
                 <Image
@@ -288,13 +398,15 @@ export default function Home() {
                   className={styles.mintCardImg}
                 />
               </div>
-            </div>
+            </Link>
 
-            {/* کارت ۲ */}
-            <div className={styles.mintCard}>
+            <Link href="/services/methods" className={styles.mintCard}>
               <div className={styles.mintCardContent}>
                 <h4>روش‌های سیانیدی استاندارد صنعتی 🧪</h4>
-                <p>فرآیندهای CIL و CIP با استانداردهای صنعتی جهانی برای بازیابی بهینه فلزات گرانبها.</p>
+                <p>
+                  فرآیندهای CIL و CIP با استانداردهای صنعتی جهانی برای بازیابی
+                  بهینه فلزات گرانبها.
+                </p>
               </div>
               <div className={styles.mintCardImage}>
                 <Image
@@ -305,13 +417,15 @@ export default function Home() {
                   className={styles.mintCardImg}
                 />
               </div>
-            </div>
+            </Link>
 
-            {/* کارت ۳ */}
-            <div className={styles.mintCard}>
+            <Link href="/services/methods" className={styles.mintCard}>
               <div className={styles.mintCardContent}>
                 <h4>روش‌های شیمیایی غیرسیانیدی 🌿</h4>
-                <p>فرآیندهای دوستدار محیط زیست برای کانسنگ‌های مقاوم و پروژه‌های ویژه.</p>
+                <p>
+                  فرآیندهای دوستدار محیط زیست برای کانسنگ‌های مقاوم و پروژه‌های
+                  ویژه.
+                </p>
               </div>
               <div className={styles.mintCardImage}>
                 <Image
@@ -322,13 +436,14 @@ export default function Home() {
                   className={styles.mintCardImg}
                 />
               </div>
-            </div>
+            </Link>
 
-            {/* کارت ۴ */}
-            <div className={styles.mintCard}>
+            <Link href="/qalkari" className={styles.mintCard}>
               <div className={styles.mintCardContent}>
-                <h4>استحصال حرارتی تخصصی 🔥</h4>
-                <p>مناسب برای خاک‌های طلا‌دار، ضایعات صنعتی و کانسنگ‌های غنی.</p>
+                <h4>استحصال حرارتی تخصصی (قالکاری) 🔥</h4>
+                <p>
+                  مناسب برای خاک‌های طلادار، ضایعات صنعتی و کانسنگ‌های غنی.
+                </p>
               </div>
               <div className={styles.mintCardImage}>
                 <Image
@@ -339,7 +454,7 @@ export default function Home() {
                   className={styles.mintCardImg}
                 />
               </div>
-            </div>
+            </Link>
           </div>
 
           <div className={styles.goldBanner}>
@@ -349,50 +464,70 @@ export default function Home() {
 
         {/* --- فلزات قابل فرآوری --- */}
         <section className={styles.metalsSection}>
-          <div className={styles.bannerHeader}>
-            <h2>♨️ فلزات قابل فرآوری</h2>
-          </div>
+         <div className={styles.servicesHeader}>
+  <h2 className={styles.sectionTitle}>♨️ فلزات قابل فرآوری</h2>
+  <Link href="/services" className={styles.viewAllLink}>
+    همه خدمات ←
+  </Link>
+</div>
 
           <div className={styles.metalsGrid}>
-            <div className={`${styles.metalCard} ${styles.goldMetal}`}>
+            <Link href="/services/gold" className={`${styles.metalCard} ${styles.goldMetal}`}>
               <div className={styles.metalIcon}>🥇</div>
               <h3>طلا (Gold)</h3>
-              <p>استحصال و خالص‌سازی با بالاترین راندمان و خلوص استاندارد بین‌المللی</p>
-            </div>
+              <p>
+                استحصال و خالص‌سازی با بالاترین راندمان و خلوص استاندارد
+                بین‌المللی
+              </p>
+            </Link>
 
-            <div className={`${styles.metalCard} ${styles.silverMetal}`}>
+            <Link href="/services/silver" className={`${styles.metalCard} ${styles.silverMetal}`}>
               <div className={styles.metalIcon}>🥈</div>
               <h3>نقره (Silver)</h3>
-              <p>فرآوری نقره با خلوص بالا و کیفیت تضمین شده برای مصارف صنعتی و زیورآلات</p>
-            </div>
+              <p>
+                فرآوری نقره با خلوص بالا و کیفیت تضمین شده برای مصارف صنعتی و
+                زیورآلات
+              </p>
+            </Link>
 
-            <div className={`${styles.metalCard} ${styles.platinumMetal}`}>
+            <Link href="/services/platinum" className={`${styles.metalCard} ${styles.platinumMetal}`}>
               <div className={styles.metalIcon}>💠</div>
               <h3>پلاتین (Platinum)</h3>
-              <p>استحصال تخصصی پلاتین با روش‌های پیشرفته برای کاربردهای صنعتی و تخصصی</p>
-            </div>
+              <p>
+                استحصال تخصصی پلاتین با روش‌های پیشرفته برای کاربردهای صنعتی و
+                تخصصی
+              </p>
+            </Link>
 
-            <div className={`${styles.metalCard} ${styles.palladiumMetal}`}>
+            <Link href="/services/palladium" className={`${styles.metalCard} ${styles.palladiumMetal}`}>
               <div className={styles.metalIcon}>💜</div>
               <h3>پالادیوم (Palladium)</h3>
-              <p>فرآوری حرفه‌ای پالادیوم برای صنایع الکترونیک، خودرو و کاتالیست‌ها</p>
-            </div>
+              <p>
+                فرآوری حرفه‌ای پالادیوم برای صنایع الکترونیک، خودرو و کاتالیست‌ها
+              </p>
+            </Link>
 
-            <div className={`${styles.metalCard} ${styles.rhodiumMetal}`}>
+            <Link href="/services/rhodium" className={`${styles.metalCard} ${styles.rhodiumMetal}`}>
               <div className={styles.metalIcon}>🔷</div>
               <h3>رودیوم (Rhodium)</h3>
-              <p>فرآوری تخصصی رودیوم با خلوص بالا برای صنایع کاتالیست، جواهرسازی و الکترونیک</p>
-            </div>
+              <p>
+                فرآوری تخصصی رودیوم با خلوص بالا برای صنایع کاتالیست، جواهرسازی
+                و الکترونیک
+              </p>
+            </Link>
 
-            <div className={`${styles.metalCard} ${styles.iridiumMetal}`}>
+            <Link href="/services/iridium" className={`${styles.metalCard} ${styles.iridiumMetal}`}>
               <div className={styles.metalIcon}>⚪</div>
               <h3>ایریدیوم (Iridium)</h3>
-              <p>فرآوری تخصصی ایریدیوم با بالاترین نقطه ذوب برای صنایع هوافضا، الکترونیک و کاتالیست‌های پیشرفته</p>
-            </div>
+              <p>
+                فرآوری تخصصی ایریدیوم با بالاترین نقطه ذوب برای صنایع هوافضا،
+                الکترونیک و کاتالیست‌های پیشرفته
+              </p>
+            </Link>
           </div>
 
-          {/* ===== ردیف جدید: جداسازی سنگ جواهر از طلای سفید ===== */}
-          <div className={styles.gemstoneRow}>
+          {/* ===== جداسازی سنگ جواهر ===== */}
+          <Link href="/services/gemstone-separation" className={styles.gemstoneRow}>
             <div className={styles.gemstoneImage}>
               <Image
                 src="/images/aurix/gemstone/gemstone.jpg"
@@ -405,16 +540,11 @@ export default function Home() {
             <div className={styles.gemstoneContent}>
               <h3>💎 جداسازی سنگ جواهر از طلای سفید</h3>
               <p>
-                خدمات تخصصی جداسازی و بازیابی سنگ‌های قیمتی از طلای سفید و سایر آلیاژهای گرانبها
-                با دقت بالا و حفظ کیفیت سنگ‌ها
+                خدمات تخصصی جداسازی و بازیابی سنگ‌های قیمتی از طلای سفید و سایر
+                آلیاژهای گرانبها با دقت بالا و حفظ کیفیت سنگ‌ها
               </p>
             </div>
-          </div>
-
-          <div className={styles.mintCard}>
-            <h4>استانداردهای بین‌المللی ✨</h4>
-            <p>تمامی فلزات با رعایت کامل استانداردهای بین‌المللی فرآوری می‌شوند و گواهینامه‌های معتبر خلوص صادر می‌گردد.</p>
-          </div>
+          </Link>
 
           <div className={styles.goldBanner}>
             <p>🔥 بازیابی ۹۵-۹۹٪ فلزات با خلوص بالا</p>
@@ -423,9 +553,12 @@ export default function Home() {
 
         {/* --- چرا اوریکس متالز؟ --- */}
         <section className={styles.whyChooseSection}>
-          <div className={styles.bannerHeader}>
-            <h2>⭐ چرا اوریکس متالز ؟</h2>
-          </div>
+          <div className={styles.servicesHeader}>
+  <h2 className={styles.sectionTitle}>⭐ چرا اوریکس متالز ؟</h2>
+  <Link href="/about" className={styles.viewAllLink}>
+    درباره ما ←
+  </Link>
+</div>
 
           <div className={styles.grid3Cols}>
             <div className={styles.mintGridCard}>
@@ -485,7 +618,58 @@ export default function Home() {
 
           <div className={styles.mintCard}>
             <h4>مجوزها و استانداردها 📋</h4>
-            <p>واحد ما دارای تمامی مجوزهای لازم از مراجع ذیصلاح و استانداردهای بین‌المللی ISO می‌باشد.</p>
+            <p>
+              واحد ما دارای تمامی مجوزهای لازم از مراجع ذیصلاح و استانداردهای
+              بین‌المللی ISO می‌باشد.
+            </p>
+          </div>
+        </section>
+
+        {/* --- بخش: مقالات بلاگ --- */}
+        <section className={styles.blogSection}>
+         <div className={styles.servicesHeader}>
+  <h2 className={styles.sectionTitle}>📝 مقالات تخصصی</h2>
+  <Link href="/blog" className={styles.viewAllLink}>
+    همه مقالات ←
+  </Link>
+</div>
+
+          <div className={styles.blogGrid}>
+            {latestPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className={styles.blogCard}
+              >
+                <div className={styles.blogImage}>
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div className={styles.blogContent}>
+                  <span className={styles.blogCategory}>{post.category}</span>
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                  <div className={styles.blogMeta}>
+                    <span>📅 {post.date}</span>
+                    <span>⏱️ {post.readTime}</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className={styles.blogCtaRow}>
+            <Link href="/blog" className={styles.blogCta}>
+              مشاهده همه مقالات ←
+            </Link>
+            <Link href="/blog/search" className={styles.blogSearchCta}>
+              🔍 جستجو در مقالات
+            </Link>
           </div>
         </section>
 
@@ -515,7 +699,9 @@ export default function Home() {
 
             <div className={styles.warningBox}>
               <h2 className={styles.goldLargePercent}>تا ۱۵٪</h2>
-              <p className={styles.whiteAlertText}>از طلای شما ممکن است هدر برود!</p>
+              <p className={styles.whiteAlertText}>
+                از طلای شما ممکن است هدر برود!
+              </p>
             </div>
 
             <div className={styles.warningDetailBox}>
@@ -526,10 +712,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* --- بخش ۷: مقایسه اوریکس VS قالکاری معمولی --- */}
+        {/* --- بخش ۷: مقایسه --- */}
         <section className={styles.promoSection}>
           <div className={styles.creamPromoCard}>
-            <h2 className={styles.promoTitleCenter}>اوریکس متالز VS قالکاری معمولی</h2>
+            <h2 className={styles.promoTitleCenter}>
+              اوریکس متالز VS قالکاری معمولی
+            </h2>
 
             <div className={styles.vsGrid}>
               <div className={styles.vsGreenCard}>
@@ -563,16 +751,47 @@ export default function Home() {
             <h2 className={styles.promoTitleCenter}>ویژه طلا سازان</h2>
 
             <div className={styles.darkInnerCard}>
-              <p>بازیافت تا ۹۹٪ <span className={styles.goldCheck}>✓</span></p>
-              <p>فرآیند کاملاً شفاف <span className={styles.goldCheck}>✓</span></p>
-              <p>قیمت‌گذاری منصفانه <span className={styles.goldCheck}>✓</span></p>
-              <p>تخفیف ویژه حجم بالا <span className={styles.goldCheck}>✓</span></p>
+              <p>
+                بازیافت تا ۹۹٪ <span className={styles.goldCheck}>✓</span>
+              </p>
+              <p>
+                فرآیند کاملاً شفاف <span className={styles.goldCheck}>✓</span>
+              </p>
+              <p>
+                قیمت‌گذاری منصفانه <span className={styles.goldCheck}>✓</span>
+              </p>
+              <p>
+                تخفیف ویژه حجم بالا <span className={styles.goldCheck}>✓</span>
+              </p>
               <div className={styles.goldDivider}></div>
-              <p className={styles.goldHighlightCenter}>کسب‌وکار بهتر = مشتریان راضی</p>
+              <p className={styles.goldHighlightCenter}>
+                کسب‌وکار بهتر = مشتریان راضی
+              </p>
             </div>
           </div>
         </section>
 
+        {/* --- CTA نهایی --- */}
+        <section className={styles.finalCtaSection}>
+          <div className={styles.finalCtaCard}>
+            <h2>آماده همکاری با AurixMetals هستید؟</h2>
+            <p>
+              برای مشاوره رایگان، آنالیز بار یا هر سوالی درباره خدمات ما، با ما
+              تماس بگیرید.
+            </p>
+            <div className={styles.finalCtaRow}>
+              <Link href="/contact" className={styles.primaryCta}>
+                تماس با ما
+              </Link>
+              <Link href="/cooperation" className={styles.secondaryCta}>
+                نحوه همکاری
+              </Link>
+              <Link href="/services" className={styles.secondaryCta}>
+                همه خدمات
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
     </>
   );

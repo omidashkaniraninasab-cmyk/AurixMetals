@@ -1,0 +1,169 @@
+/* app/not-found.module.css */
+
+.notFoundPage {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fdfaf3 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.notFoundContainer {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== کد ۴۰۴ ===== */
+.errorCode {
+  font-size: clamp(5rem, 15vw, 10rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #d4af37, #f5d77a, #b8912a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+}
+
+/* ===== آیکون ===== */
+.errorIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+/* ===== پیام ===== */
+.errorTitle {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.errorText {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+
+/* ===== دکمه‌ها ===== */
+.ctaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.primaryCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.secondaryCta {
+  border: 2px solid #d4af37;
+  color: #8a6d1f;
+  background: #fff;
+}
+
+.secondaryCta:hover {
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== صفحات پیشنهادی ===== */
+.suggestionsSection {
+  margin-bottom: 2.5rem;
+}
+
+.suggestionsTitle {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.suggestionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.suggestionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fdfaf3;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+  padding: 1.2rem 0.8rem;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.suggestionCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+  border-color: #d4af37;
+}
+
+.suggestionIcon {
+  font-size: 1.8rem;
+}
+
+/* ===== متن پایانی ===== */
+.footerText {
+  font-size: 0.95rem;
+  color: #777;
+  line-height: 1.8;
+}
+
+.inlineLink {
+  color: #b8912a;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 600px) {
+  .notFoundPage {
+    padding: 2rem 1rem;
+  }
+  .suggestionsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ctaRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .primaryCta,
+  .secondaryCta {
+    text-align: center;
+  }
+}

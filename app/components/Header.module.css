@@ -1,13 +1,15 @@
 /* app/components/Header.module.css */
 
+/* ============================================================
+   هدر اصلی
+   ============================================================ */
 .header {
-  background-color: #1f2937; /* پس‌زمینه تیره */
+  background-color: #1f2937;
   color: #f9fafb;
-  padding: 0.75rem 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   direction: rtl;
 }
 
@@ -19,9 +21,13 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+  position: relative;
+  padding: 0.8rem 1.5rem;
 }
 
-/* ===== لوگو ===== */
+/* ============================================================
+   لوگو
+   ============================================================ */
 .logoLink {
   display: flex;
   align-items: center;
@@ -32,8 +38,9 @@
   font-size: 1.25rem;
   transition: color 0.2s;
 }
+
 .logoLink:hover {
-  color: var(--gold);
+  color: #d4af37;
 }
 
 .logoIcon {
@@ -43,15 +50,62 @@
 .logoText {
   letter-spacing: -0.5px;
 }
+
 .logoText span {
-  color: var(--gold);
+  color: #d4af37;
 }
 
-/* ===== نویگیشن ===== */
+/* ============================================================
+   دکمه همبرگری (فقط موبایل)
+   ============================================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.2s ease;
+}
+
+.hamburger:hover {
+  border-color: #d4af37;
+}
+
+.hamburgerLine {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #d4af37;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburgerLineOpen:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerLineOpen:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburgerLineOpen:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============================================================
+   نویگیشن (دسکتاپ)
+   ============================================================ */
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
@@ -66,32 +120,240 @@
   padding: 0.4rem 0.6rem;
   border-radius: 0.5rem;
   transition: all 0.2s;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
+
 .navLink:hover {
-  color: var(--gold);
+  color: #d4af37;
   background-color: rgba(234, 179, 8, 0.15);
 }
 
-/* ===== ریسپانسیو برای موبایل ===== */
-@media (max-width: 640px) {
-  .header {
-    padding: 0.5rem 1rem;
+/* ============================================================
+   منوی کشویی (دسکتاپ)
+   ============================================================ */
+.navDropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdownArrow {
+  font-size: 0.7rem;
+  margin-right: 0.2rem;
+  transition: transform 0.25s ease;
+}
+
+.navDropdown:hover .dropdownArrow {
+  transform: rotate(180deg);
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 240px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #eadfb5;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  z-index: 1001;
+}
+
+.navDropdown:hover .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownItem {
+  display: block;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dropdownItem:hover {
+  background: #fdfaf3;
+  color: #d4af37;
+}
+
+.dropdownGroup {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #b8912a;
+  padding: 0.6rem 1rem 0.3rem;
+  margin-top: 0.3rem;
+  border-top: 1px solid #f0e6c8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dropdownGroup:first-of-type {
+  border-top: none;
+  margin-top: 0;
+}
+
+.dropdownMenu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdownMenu::-webkit-scrollbar-track {
+  background: #fdfaf3;
+  border-radius: 3px;
+}
+
+.dropdownMenu::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   📱 ریسپانسیو — موبایل (max-width: 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
   }
-  .headerContainer {
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: #ffffff;
+    border-top: 1px solid #eadfb5;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    z-index: 1001;
   }
-  .logoLink {
-    justify-content: center;
+
+  .navOpen {
+    display: flex;
+  }
+
+  .navLink {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    justify-content: flex-start;
+    font-size: 1rem;
+    background: transparent;
+    border: none;
+    text-align: right;
+    cursor: pointer;
+    font-family: inherit;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .navLink:hover {
+    background: #fdfaf3;
+    color: #d4af37;
+  }
+
+  .navDropdown {
+    width: 100%;
+    display: block;
+  }
+
+  .navDropdown > .navLink {
+    width: 100%;
+  }
+
+  .navDropdown:hover .dropdownMenu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* زیرمنو در موبایل: به صورت پیش‌فرض مخفی */
+  .dropdownMenu {
+    display: none;        /* ← به جای max-height */
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background: #fdfaf3;
+    border-radius: 10px;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    min-width: 0;
+  }
+
+  /* زیرمنو باز شد */
+  .dropdownMenuOpen {
+    display: block;       /* ← نمایش با کلاس */
+  }
+
+  .dropdownItem {
+    padding: 0.7rem 1rem;
+    font-size: 0.92rem;
+    color: #1f2937;
+    white-space: normal;
+    display: block;
+    text-decoration: none;
+  }
+
+  .dropdownGroup {
+    padding: 0.6rem 1rem 0.3rem;
+    margin-top: 0.3rem;
+  }
+
+  .dropdownArrow {
+    margin-right: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .dropdownArrowOpen {
+    transform: rotate(180deg);
+  }
+}
+
+/* ============================================================
+   📱 موبایل کوچک (max-width: 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .headerContainer {
+    padding: 0.6rem 1rem;
+  }
+
+  .logoText {
     font-size: 1.1rem;
   }
-  .nav {
-    justify-content: center;
-    gap: 0.75rem;
+
+  .logoIcon {
+    font-size: 1.4rem;
   }
+
   .navLink {
-    font-size: 0.9rem;
-    padding: 0.3rem 0.5rem;
+    font-size: 0.95rem;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .dropdownItem {
+    font-size: 0.88rem;
+    padding: 0.65rem 0.9rem;
   }
 }

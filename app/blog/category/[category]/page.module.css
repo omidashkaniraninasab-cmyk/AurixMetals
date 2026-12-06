@@ -1,0 +1,268 @@
+/* app/blog/category/[category]/page.module.css */
+
+.categoryPage {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fdfaf3 0%, #ffffff 100%);
+  padding: 3rem 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.88rem;
+  margin-bottom: 2rem;
+  color: #b8912a;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a {
+  color: #b8912a;
+  text-decoration: none;
+}
+
+.breadcrumb span:last-child {
+  color: #888;
+}
+
+/* ===== هدر ===== */
+.pageHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.categoryIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.pageTitle {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 0.6rem;
+}
+
+.goldDivider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 0 auto 1.2rem;
+}
+
+.pageSubtitle {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* ===== فیلتر ===== */
+.categoryFilter {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  padding: 0.8rem;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+}
+
+.filterItem {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.filterItem:hover {
+  background: #fdfaf3;
+  color: #b8912a;
+}
+
+.filterActive {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a !important;
+}
+
+/* ===== لیست مقالات ===== */
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.postCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.postCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.2);
+}
+
+.postImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.postContent {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.categoryBadge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  color: #8a6d1f;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  width: fit-content;
+}
+
+.postTitle {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin: 0 0 0.6rem;
+  line-height: 1.6;
+}
+
+.postExcerpt {
+  font-size: 0.92rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.postMeta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* ===== حالت خالی ===== */
+.emptyState {
+  text-align: center;
+  padding: 4rem 1rem;
+  background: #fdfaf3;
+  border: 1px dashed #eadfb5;
+  border-radius: 16px;
+  margin-bottom: 3rem;
+}
+
+.emptyState p {
+  font-size: 1.05rem;
+  color: #777;
+  margin-bottom: 1.2rem;
+}
+
+.backLink {
+  color: #b8912a;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== CTA ===== */
+.ctaSection {
+  margin-bottom: 2rem;
+}
+
+.ctaCard {
+  background: linear-gradient(135deg, #fdfaf3, #f7efdc);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.ctaCard h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.ctaCard p {
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 1.8rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primaryCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.secondaryCta {
+  border: 2px solid #d4af37;
+  color: #8a6d1f;
+}
+
+.secondaryCta:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .categoryPage {
+    padding: 2rem 0;
+  }
+  .postMeta {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+}
