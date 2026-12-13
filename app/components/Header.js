@@ -32,7 +32,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.headerContainer}>
         <Link href="/" className={styles.logoLink} onClick={closeAll}>
-          <span className={styles.logoIcon}>⚒️</span>
+          <span className={styles.logoIcon}></span>
           <span className={styles.logoText}>
             <span>Aurix</span>Metals
           </span>
@@ -92,6 +92,10 @@ export default function Header() {
 
           <Link href="/cooperation" className={styles.navLink} onClick={closeAll}><span>🤝</span><span>همکاری</span></Link>
           <Link href="/about" className={styles.navLink} onClick={closeAll}><span>ℹ️</span><span>درباره ما</span></Link>
+          <Link href="/gallery" className={styles.navLink}>
+  <span>🖼️</span>
+  <span>نمونه کارها</span>
+</Link>
           <Link href="/blog" className={styles.navLink} onClick={closeAll}><span>📝</span><span>بلاگ</span></Link>
           <Link href="/contact" className={styles.navLink} onClick={closeAll}><span>📞</span><span>تماس با ما</span></Link>
         </nav>

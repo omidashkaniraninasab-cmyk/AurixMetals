@@ -1,0 +1,369 @@
+/* app/gallery/page.module.css */
+
+.hero {
+  position: relative;
+  min-height: 45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heroImage {
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 2rem;
+  text-align: center;
+  color: #fff;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #d4af37;
+  flex-wrap: wrap;
+}
+
+.breadcrumb a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #f5d77a;
+  margin: 0 0 1rem;
+}
+
+.heroSub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.9;
+  color: #e8e8e8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ===== مقدمه ===== */
+.introSection {
+  margin-bottom: 2.5rem;
+}
+
+.introText {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #333;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fdfaf3;
+  border-right: 4px solid #d4af37;
+  padding: 1.2rem 1.5rem;
+  border-radius: 8px;
+}
+
+/* ===== فیلتر ===== */
+.filterSection {
+  margin-bottom: 2.5rem;
+}
+
+.filterBar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.8rem;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 14px;
+}
+
+.filterBtn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.filterBtn:hover {
+  background: #fdfaf3;
+  color: #b8912a;
+}
+
+.filterActive {
+  background: linear-gradient(135deg, #d4af37, #f5d77a) !important;
+  color: #1a1a1a !important;
+}
+
+/* ===== گرید گالری ===== */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.galleryCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eadfb5;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+  text-align: right;
+  padding: 0;
+}
+
+.galleryCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.2);
+}
+
+.galleryImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.galleryImage img {
+  transition: transform 0.5s ease;
+}
+
+.galleryCard:hover .galleryImage img {
+  transform: scale(1.05);
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.galleryCard:hover .galleryOverlay {
+  opacity: 1;
+}
+
+.galleryZoom {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.galleryInfo {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.galleryCategory {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  color: #8a6d1f;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.galleryTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.galleryDesc {
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ===== CTA ===== */
+.ctaSection {
+  margin-bottom: 2rem;
+}
+
+.ctaCard {
+  background: linear-gradient(135deg, #fdfaf3, #f7efdc);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.ctaCard h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+.ctaCard p {
+  color: #444;
+  line-height: 1.9;
+  margin-bottom: 1.8rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaRow {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primaryCta {
+  background: linear-gradient(135deg, #d4af37, #f5d77a);
+  color: #1a1a1a;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+}
+
+.secondaryCta {
+  border: 2px solid #d4af37;
+  color: #8a6d1f;
+}
+
+.secondaryCta:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* ===== لایت‌باکس ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  cursor: zoom-out;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  z-index: 10000;
+  transition: background 0.2s ease;
+}
+
+.lightboxClose:hover {
+  background: rgba(212, 175, 55, 0.6);
+}
+
+.lightboxContent {
+  max-width: 900px;
+  width: 100%;
+  cursor: default;
+}
+
+.lightboxImage {
+  position: relative;
+  width: 100%;
+  height: 65vh;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+}
+
+.lightboxInfo {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.lightboxInfo h3 {
+  font-size: 1.2rem;
+  color: #1a1a1a;
+  margin: 0 0 0.4rem;
+}
+
+.lightboxInfo p {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+  .lightboxImage {
+    height: 50vh;
+  }
+  .lightboxInfo {
+    padding: 1rem;
+  }
+}

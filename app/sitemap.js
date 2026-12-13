@@ -160,6 +160,17 @@ export default function sitemap() {
       images: [`${baseUrl}/images/about-team.jpg`],
     },
     {
+  url: `${baseUrl}/gallery`,
+  lastModified: new Date(),
+  changeFrequency: 'monthly',
+  priority: 0.8,
+  images: [
+    `${baseUrl}/images/aurix/process/thermal.jpg`,
+    `${baseUrl}/images/aurix/services/fire-assay.jpg`,
+    `${baseUrl}/images/aurix/gemstone/gemstone.jpg`,
+  ],
+},
+    {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

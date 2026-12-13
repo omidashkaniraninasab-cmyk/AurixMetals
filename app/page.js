@@ -92,7 +92,7 @@ export default function Home() {
             </Link>{' '}
             و{' '}
             <Link href="/services/fire-assay" className={styles.heroLink}>
-              <strong>آنالیز فلزات گرانبها</strong>
+              <strong>فرآوری فلزات گرانبها</strong>
             </Link>{' '}
             با روش <strong>Fire Assay</strong>
           </p>
@@ -256,7 +256,7 @@ export default function Home() {
                 </svg>
               </div>
               <div className={styles.advantageItem}>
-                <span>کنترل و اعلام پرت فرآیندی</span>
+                <span>کنترل و اعلام هدر رفت فرآیندی</span>
                 <svg className={styles.checkIcon} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>

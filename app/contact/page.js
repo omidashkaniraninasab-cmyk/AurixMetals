@@ -353,7 +353,7 @@ export default function ContactPage() {
                 href="/services/platinum-group"
                 className={styles.serviceLink}
               >
-                💠 فرآوری PGMs
+                💠 فرآوری تخصصی فلزات گروه پلاتین PGMs
               </Link>
               <Link
                 href="/services/e-waste-recycling"

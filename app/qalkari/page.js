@@ -171,7 +171,7 @@ export default function QalkariPage() {
           </p>
           <p className={styles.text}>
             در AurixMetals قالکاری را نه به روش سنتی، بلکه با تجهیزات صنعتی
-            پیشرفته، کنترل دقیق پرت فرآیندی و نمونه‌برداری اصولی انجام می‌دهیم تا
+            پیشرفته، کنترل دقیق هدر رفت فرآیندی و نمونه‌برداری اصولی انجام می‌دهیم تا
             هیچ ذره‌ای از سرمایه شما هدر نرود.
           </p>
         </section>
@@ -198,11 +198,11 @@ export default function QalkariPage() {
           </div>
         </section>
 
-        {/* ===== هشدار پرت ===== */}
+        {/* ===== هشدار هدر رفت ===== */}
         <section className={styles.alertSection}>
           <div className={styles.alertCard}>
             <h2 className={styles.alertTitle}>
-              چرا قالکاری بدون تخصص، پرت بالایی دارد؟
+              چرا قالکاری بدون تخصص، هدر رفت بالایی دارد؟
             </h2>
             <p className={styles.alertText}>
               بسیاری از طلاسازان خاک کارگاه خود را به افراد غیرمتخصص می‌سپارند یا
@@ -213,7 +213,7 @@ export default function QalkariPage() {
             <div className={styles.alertStats}>
               <div>
                 <span className={styles.alertNumber}>۱۵٪</span>
-                <span className={styles.alertLabel}>پرت احتمالی روش‌های سنتی</span>
+                <span className={styles.alertLabel}>هدر رفت احتمالی روش‌های سنتی</span>
               </div>
               <div>
                 <span className={styles.alertNumber}>۹۹٪</span>
@@ -239,7 +239,7 @@ export default function QalkariPage() {
               {
                 step: '۰۲',
                 title: 'فرآیند حرارتی و شیمیایی استاندارد',
-                desc: 'ذوب با فلاکس مناسب و جداسازی فلزات گرانبها با تجهیزات پیشرفته صنعتی.',
+                desc: 'ذوب با کمک ذوب مناسب و جداسازی فلزات گرانبها با تجهیزات پیشرفته صنعتی.',
               },
               {
                 step: '۰۳',
