@@ -139,6 +139,13 @@ export default function sitemap() {
   ],
 },
 {
+  url: `${baseUrl}/services/pyrometallurgy`,
+  lastModified: new Date(),
+  changeFrequency: 'monthly',
+  priority: 0.85,
+  images: [`${baseUrl}/images/aurix/process/thermal.jpg`],
+},
+{
   url: `${baseUrl}/services/silver`,
   lastModified: new Date(),
   changeFrequency: 'monthly',
@@ -177,6 +184,13 @@ export default function sitemap() {
       priority: 0.8,
       images: [`${baseUrl}/images/hero-bg.jpg`],
     },
+    {
+  url: `${baseUrl}/shop`,
+  lastModified: new Date(),
+  changeFrequency: 'weekly',
+  priority: 0.85,
+  images: [`${baseUrl}/images/aurix/products/copper-sulfate.jpg`],
+},
     {
       url: `${baseUrl}/cooperation`,
       lastModified: new Date(),

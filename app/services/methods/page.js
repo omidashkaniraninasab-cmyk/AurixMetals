@@ -45,15 +45,15 @@ export default function MethodsPage() {
   const thermalMethods = [
     {
       icon: '🔥',
-      title: 'قالکاری (پیرومتالورژی)',
+      title: 'قالکاری (روش های سنتی)',
       desc: 'ذوب و جداسازی حرارتی فلزات گرانبها از ناخالصی‌ها با کمک ذوب مناسب',
       link: '/qalkari',
     },
     {
       icon: '🏭',
-      title: 'ذوب و جداسازی',
+      title: ' روش های حرارتی ',
       desc: 'ذوب بار ورودی در کوره‌های پیشرفته برای جداسازی فلزات گرانبها',
-      link: '/services/gold-extraction',
+      link: '/services/pyrometallurgy',
     },
   ];
 
@@ -83,20 +83,15 @@ export default function MethodsPage() {
       icon: '⚙️',
       title: 'خردایش و آسیاب',
       desc: 'خرد کردن بار ورودی برای افزایش سطح تماس در مراحل بعدی',
-      link: '/services/e-waste-recycling',
+      link: '',
     },
     {
       icon: '🔍',
-      title: 'جداسازی مکانیکی',
-      desc: 'جداسازی اجزای غیرفلزی (پلاستیک، سرامیک) از فلزات',
-      link: '/services/e-waste-recycling',
+      title: 'جداسازی ثقلی',
+      desc: ' براساس اختلاف وزن مخصوص ، چگالی ، اندازه و رفتار حرکتی ذرات در یک محیط سیال عمل می کند ',
+      link: '',
     },
-    {
-      icon: '💎',
-      title: 'جداسازی سنگ جواهر',
-      desc: 'جداسازی تخصصی سنگ‌های قیمتی از طلای سفید و آلیاژها',
-      link: '/services/gemstone-separation',
-    },
+    
   ];
 
   const assayMethods = [
@@ -267,7 +262,7 @@ export default function MethodsPage() {
             انتخاب روش فرآوری مناسب، کلید دستیابی به بالاترین راندمان و کمترین
             هدر رفت است. در AurixMetals، پس از آنالیز دقیق بار ورودی، بهترین روش
             (یا ترکیبی از روش‌ها) برای دستیابی به حداکثر بازیابی انتخاب می‌شود.
-            در این صفحه، چهار دسته اصلی روش‌های فرآوری را معرفی می‌کنیم.
+            در این صفحه، بخشی از روش‌های فرآوری را معرفی می‌کنیم.
           </p>
         </section>
 
@@ -295,6 +290,7 @@ export default function MethodsPage() {
               </Link>
             ))}
           </div>
+          
         </section>
 
         {/* ===== روش‌های شیمیایی ===== */}
@@ -326,26 +322,24 @@ export default function MethodsPage() {
         {/* ===== روش‌های فیزیکی ===== */}
         <section className={styles.categorySection}>
           <div className={styles.categoryHeader}>
-            <h2>⚙️ روش‌های فیزیکی و مکانیکی</h2>
+            <h2>⚙️ روش‌های فیزیکی و ثقلی</h2>
             <div className={styles.goldDivider} />
             <p className={styles.categoryDesc}>
               خردایش، جداسازی و آماده‌سازی بار ورودی برای مراحل بعدی
             </p>
           </div>
-          <div className={styles.cardsGrid}>
-            {physicalMethods.map((item) => (
-              <Link
-                key={item.title}
-                href={item.link}
-                className={styles.methodCard}
-              >
-                <span className={styles.methodIcon}>{item.icon}</span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-                <span className={styles.methodLink}>مشاهده جزئیات ←</span>
-              </Link>
-            ))}
-          </div>
+         <div className={styles.cardsGrid}>
+  {physicalMethods.map((item) => (
+    <div
+      key={item.title}
+      className={styles.methodCard}
+    >
+      <span className={styles.methodIcon}>{item.icon}</span>
+      <h3>{item.title}</h3>
+      <p>{item.desc}</p>
+    </div>
+  ))}
+</div>
         </section>
 
         {/* ===== روش‌های آنالیز ===== */}

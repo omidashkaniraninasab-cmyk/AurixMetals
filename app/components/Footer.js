@@ -22,6 +22,7 @@ export default function Footer() {
             <li><a href="/">خانه</a></li>
             <li><a href="/services">خدمات</a></li>
             <li><a href="/gallery">نمونه کارها</a></li>
+            <li><a href="/shop">فروش محصولات</a></li>
             <li><a href="/cooperation">نحوه همکاری</a></li>
             <li><a href="/about">درباره ما</a></li>
             <li><a href="/contact">تماس با ما</a></li>

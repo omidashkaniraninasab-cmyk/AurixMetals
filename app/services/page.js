@@ -378,6 +378,13 @@ export default function ServicesPage() {
   </Link>{' '}
   ما، صفحه مربوطه را مطالعه کنید.
 </p>
+<p className={styles.introText}>
+  AurixMetals علاوه بر خدمات فرآوری،{' '}
+  <Link href="/shop" className={styles.inlineLink}>
+    فروش محصولات 
+  </Link>{' '}
+  را نیز ارائه می‌دهد.
+</p>
             <div className={styles.ctaRow}>
                 
               <Link href="/contact" className={styles.primaryCta}>

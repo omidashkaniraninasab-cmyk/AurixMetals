@@ -789,6 +789,9 @@ export default function Home() {
               <Link href="/services" className={styles.secondaryCta}>
                 همه خدمات
               </Link>
+               <Link href="/shop" className={styles.secondaryCta}>
+    فروش محصولات 
+  </Link>
             </div>
           </div>
         </section>

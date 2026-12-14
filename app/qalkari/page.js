@@ -174,6 +174,12 @@ export default function QalkariPage() {
             پیشرفته، کنترل دقیق هدر رفت فرآیندی و نمونه‌برداری اصولی انجام می‌دهیم تا
             هیچ ذره‌ای از سرمایه شما هدر نرود.
           </p>
+          <p>
+  قالکاری یک فرآیند <Link href="/services/pyrometallurgy" className={styles.inlineLink}>
+    پیرومتالورژی (حرارتی)
+  </Link>{' '}
+  است که در آن بار ورودی با فلاکس مناسب ذوب می‌شود.
+</p>
         </section>
 
         {/* ===== چه چیزهایی قابل قالکاری هستند ===== */}
@@ -246,11 +252,7 @@ export default function QalkariPage() {
                 title: 'نگهداری نمونه شاهد',
                 desc: 'نمونه شاهد برای هر بار نگهداری می‌شود تا در صورت نیاز، دوباره قابل بررسی باشد.',
               },
-              {
-                step: '۰۴',
-                title: 'گزارش کامل و تسویه بعد از تایید',
-                desc: 'گزارش کامل با تصاویر ارائه و تسویه فقط پس از تایید نهایی شما انجام می‌شود.',
-              },
+             
             ].map((s) => (
               <div key={s.step} className={styles.processStep}>
                 <span className={styles.stepNumber}>{s.step}</span>

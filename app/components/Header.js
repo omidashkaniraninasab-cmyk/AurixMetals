@@ -84,6 +84,9 @@ export default function Header() {
               <div className={styles.dropdownGroup}>روش‌ها و خدمات</div>
               <Link href="/services/methods" className={styles.dropdownItem} onClick={closeAll}><strong>همه روش‌های فرآوری</strong></Link>
               <Link href="/services/gold-extraction" className={styles.dropdownItem} onClick={closeAll}>روش‌های استحصال طلا</Link>
+              <Link href="/services/pyrometallurgy" className={styles.dropdownItem}>
+  روش‌های حرارتی (پیرومتالورژی)
+</Link>
               <Link href="/services/e-waste-recycling" className={styles.dropdownItem} onClick={closeAll}>بازیافت ضایعات الکترونیکی</Link>
               <Link href="/services/fire-assay" className={styles.dropdownItem} onClick={closeAll}>آنالیز Fire Assay</Link>
               <Link href="/services/gemstone-separation" className={styles.dropdownItem} onClick={closeAll}>جداسازی سنگ جواهر</Link>
@@ -97,6 +100,10 @@ export default function Header() {
   <span>نمونه کارها</span>
 </Link>
           <Link href="/blog" className={styles.navLink} onClick={closeAll}><span>📝</span><span>بلاگ</span></Link>
+          <Link href="/shop" className={styles.navLink}>
+  <span>🛒</span>
+  <span>فروش محصولات</span>
+</Link>
           <Link href="/contact" className={styles.navLink} onClick={closeAll}><span>📞</span><span>تماس با ما</span></Link>
         </nav>
       </div>
